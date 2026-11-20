@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Java Fundamentals: Learn Java Programming</title>
+<meta name="description" content="Learn Java fundamentals through videos, lessons, code examples, a glossary and quizzes.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a href="#home" class="logo"><span class="logo-mark">☕</span> Java Fundamentals</a>
+    <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false" aria-controls="menu">☰</button>
+    <nav id="menu" class="menu">
+      <a href="#home">Home</a><a href="#about">About</a><a href="#modules">Learning Modules</a>
+      <a href="#videos">Video Lessons</a><a href="#examples">Code Examples</a><a href="#quiz">Quiz</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section id="home" class="hero">
+  <div class="wrap hero-in">
+    <div>
+      <h1>Master the Fundamentals of Java Programming</h1>
+      <p class="sub">Learn Java step by step through educational videos, interactive lessons, practical coding examples, and knowledge assessments.</p>
+      <p>Nine short modules take you from your first Hello World program to a working student information program.</p>
+      <div class="btns"><a class="btn primary" href="#modules">Start Learning</a><a class="btn ghost" href="#videos">Watch Introduction</a></div>
+    </div>
+    <div class="editor" aria-hidden="true"><div class="dots"><i></i><i></i><i></i></div>
+<pre>public class Hello {
+    public static void main(String[] args) {
+        System.out.println("Hello, Java!");
+    }
+}</pre></div>
+  </div>
+</section>
+
+<section id="about" class="sec"><div class="wrap">
+  <h2>About Java Fundamentals</h2>
+  <div class="grid" id="aboutGrid"></div>
+</div></section>
+
+<section id="modules" class="sec alt"><div class="wrap">
+  <h2>Java Learning Modules</h2>
+  <p class="lead">Pick a module and press View Lesson. The lesson opens below the cards.</p>
+  <div class="grid" id="moduleGrid"></div>
+  <article id="lessonPanel" class="lesson" tabindex="-1"><p class="muted">Select a module above to open its lesson here.</p></article>
+</div></section>
+
+<section id="videos" class="sec"><div class="wrap">
+  <h2>Educational Video Lessons</h2>
+  <p class="lead">Choose a lesson from the playlist. To use your own videos, edit the <code>VIDEO_SOURCES</code> list at the top of <code>script.js</code>.</p>
+  <div class="vgrid">
+    <div>
+      <div class="ratio" id="videoPlayer"></div>
+      <div class="vinfo" id="videoInfo"></div>
+    </div>
+    <aside><h3>Playlist</h3><ol class="playlist" id="playlist"></ol></aside>
+  </div>
+</div></section>
+
+<section id="examples" class="sec alt"><div class="wrap">
+  <h2>Java Code Examples</h2>
+  <div id="codeList" class="stack"></div>
+</div></section>
+
+<section id="glossary" class="sec"><div class="wrap">
+  <h2>Java Glossary</h2>
+  <label class="sr" for="glossSearch">Search glossary</label>
+  <input id="glossSearch" class="search" type="search" placeholder="Search a term, e.g. variable">
+  <div class="grid" id="glossList"></div>
+  <p id="glossEmpty" class="muted" hidden>No terms match your search.</p>
+</div></section>
+
+<section id="quiz" class="sec alt"><div class="wrap narrow">
+  <h2>Knowledge Assessment</h2>
+  <div class="tabs" id="levelTabs" role="tablist"></div>
+  <div class="card" id="quizBox" aria-live="polite"></div>
+</div></section>
+
+<section id="progress" class="sec"><div class="wrap narrow">
+  <h2>What You Will Learn</h2>
+  <ul class="outcomes" id="outcomes"></ul>
+  <h3>Your progress: <span id="progressText">0%</span></h3>
+  <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="bar"><div id="barFill"></div></div>
+  <ul class="check" id="checklist"></ul>
+  <button class="btn ghost small" id="resetProgress">Reset progress</button>
+</div></section>
+</main>
+
+<footer id="contact" class="foot"><div class="wrap fgrid">
+  <div><a href="#home" class="logo light"><span class="logo-mark">☕</span> Java Fundamentals</a>
+    <p>A beginner-friendly learning site for the basics of Java programming.</p></div>
+  <div><h4>Quick links</h4><a href="#about">About</a><a href="#modules">Modules</a><a href="#videos">Videos</a><a href="#quiz">Quiz</a></div>
+  <div><h4>Contact</h4><p>Email: your-email@example.com<br>School / Organization: Your name here</p></div>
+  <p class="fine">For educational purposes only. © 2026 Java Fundamentals: Learn Java Programming.</p>
+</div></footer>
+<button id="toTop" class="totop" aria-label="Back to top" hidden>↑</button>
+<script src="script.js"></script>
+</body>
+</html>
