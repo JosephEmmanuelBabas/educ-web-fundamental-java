@@ -1,20 +1,34 @@
+// Strict mode: catches common coding mistakes (like using undeclared variables)
 "use strict";
 /* ============ EDIT HERE: replace placeholders with your videos ============
    - YouTube: put the video ID only (e.g. "dQw4w9WgXcQ")
    - Direct file: put a full URL ending in .mp4 or .webm
    Entries still containing VIDEO_ID / VIDEO_URL show a placeholder. */
+// List of 10 video sources in lesson order (index 0 = lesson 1)
 const VIDEO_SOURCES = [
-  "YOUTUBE_VIDEO_ID_1","YOUTUBE_VIDEO_ID_2","YOUTUBE_VIDEO_ID_3","YOUTUBE_VIDEO_ID_4","YOUTUBE_VIDEO_ID_5",
-  "YOUTUBE_VIDEO_ID_6","YOUTUBE_VIDEO_ID_7","YOUTUBE_VIDEO_ID_8","YOUTUBE_VIDEO_ID_9","YOUTUBE_VIDEO_ID_10"
+  "videos/java-fundamentals.mp4#t=0",      // Lesson 1: Introduction to Java (starts at 0:00)
+  "videos/java-fundamentals.mp4#t=95",     // Lesson 2: Program Structure (1:35)
+  "videos/java-fundamentals.mp4#t=240",    // Lesson 3: Variables (4:00)
+  "videos/java-fundamentals.mp4#t=410",    // Lesson 4: Data Types
+  "videos/java-fundamentals.mp4#t=600",    // Lesson 5: Operators
+  "videos/java-fundamentals.mp4#t=780",    // Lesson 6: Input and Output
+  "videos/java-fundamentals.mp4#t=960",    // Lesson 7: Type Casting
+  "videos/java-fundamentals.mp4#t=1120",   // Lesson 8: Constants and Comments
+  "videos/java-fundamentals.mp4#t=1280",   // Lesson 9: Practical Demonstration
+  "videos/java-fundamentals.mp4#t=1450"    // Lesson 10: Recap and Conclusion
 ];
 
+// Shortcut: $("#id") = document.querySelector("#id"), so selecting elements is shorter
 const $ = (s) => document.querySelector(s);
+// Makes text safe to show in HTML by converting & < > into harmless symbols (so Java code like List<String> displays correctly)
 const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+// Builds a full Java program: wraps sample lines in a class + main method (and adds the Scanner import when imp is true)
 const wrap = (name, body, imp) => (imp ? "import java.util.Scanner;\n\n" : "") +
   `public class ${name} {\n    public static void main(String[] args) {\n` +
   body.split("\n").map((l) => "        " + l).join("\n") + "\n    }\n}";
 
 /* ---------- Content ---------- */
+// About cards: [title, description]
 const ABOUT = [
   ["What is Java?", "Java is a popular programming language used to write instructions that computers can follow."],
   ["Background", "Java was created at Sun Microsystems and first released in 1995. It is now maintained by Oracle."],
@@ -24,6 +38,7 @@ const ABOUT = [
   ["Why learn it?", "Java teaches core programming ideas such as variables, data types and operators that apply to other languages."]
 ];
 
+// Code examples. Each has: t = title, topic = related lesson, code = Java source, why = explanation, out = expected output
 const EXAMPLES = [
   { t: "Hello World", topic: "Introduction to Java",
     code: wrap("HelloWorld", 'System.out.println("Hello, World!");'),
@@ -57,6 +72,7 @@ const EXAMPLES = [
     why: "Combines variables, data types, Scanner input and output into one program.", out: "Name: Ana\nAge: 17\nGrade: 92.5\n--- Student Information ---\nName: Ana\nAge: 17\nGrade: 92.5   (the first three lines are typed by the user)" }
 ];
 
+// Learning modules. t = title, d = description, ex = indexes of EXAMPLES shown in the lesson, o = objectives, c = concepts, s = simple explanation, p = points to remember
 const MODULES = [
   { t: "Introduction to Java", d: "Understand what Java is and where it is used.", ex: [0],
     o: ["Explain what Java is", "Name common uses of Java"],
@@ -96,6 +112,7 @@ const MODULES = [
     s: "This program asks for a student's name, age and grade, then prints a summary.", p: ["Plan the variables first", "Test with sample input"] }
 ];
 
+// Glossary terms: [term, definition, example]
 const GLOSSARY = [
   ["Class", "A container that holds the code of a Java program.", "public class Hello { }"],
   ["Main Method", "The place where a Java program starts running.", "public static void main(String[] args)"],
@@ -118,6 +135,7 @@ const GLOSSARY = [
   ["Comment", "Text ignored by Java that explains the code.", "// note"]
 ];
 
+// Quiz questions grouped by level. Each: [question, [4 options], index of correct option, explanation]
 const QUIZ = {
   Beginner: [
     ["Which statement prints text and then moves to a new line?", ["System.out.print()", "System.out.println()", "System.in.println()", "Scanner.println()"], 1, "println() prints the text and then starts a new line."],
@@ -138,40 +156,52 @@ const QUIZ = {
 };
 
 /* ---------- Helpers ---------- */
+// Colors Java code: finds comments, strings, keywords and numbers and wraps them in spans styled by .c .s .k .n in style.css
 function highlight(code) {
   const kw = "public|class|static|void|int|double|float|char|boolean|final|new|import|true|false|String";
   const re = new RegExp(`(\\/\\*[\\s\\S]*?\\*\\/|\\/\\/.*|"(?:[^"\\\\]|\\\\.)*"|'[^']*')|\\b(${kw})\\b|\\b(\\d+\\.?\\d*f?)\\b`, "g");
   return esc(code).replace(re, (m, a, b, c) =>
     a ? `<span class="${a[0] === "/" ? "c" : "s"}">${a}</span>` : b ? `<span class="k">${b}</span>` : `<span class="n">${c}</span>`);
 }
+// Builds the HTML for one code example: code box + Copy Code button + expected output
 function codeBlock(i) {
   return `<div class="code"><div class="code-bar"><span>${EXAMPLES[i].t}.java</span><button class="copy" data-copy="${i}">Copy Code</button></div><pre><code>${highlight(EXAMPLES[i].code)}</code></pre></div>
   <p><strong>Expected output:</strong></p><div class="out">${esc(EXAMPLES[i].out)}</div>`;
 }
+// Turns an array of text into an HTML bullet list
 const list = (a) => "<ul>" + a.map((x) => `<li>${esc(x)}</li>`).join("") + "</ul>";
+// done = set of completed module numbers, loaded from localStorage when the page opens (try/catch avoids errors if storage is blocked)
 let done = new Set();
 try { done = new Set(JSON.parse(localStorage.getItem("javaDone") || "[]")); } catch (e) {}
+// Saves the completed modules to localStorage so progress remains after refresh
 const saveDone = () => { try { localStorage.setItem("javaDone", JSON.stringify([...done])); } catch (e) {} };
 
 /* ---------- Render: about, examples, glossary ---------- */
+// Display the About cards
 $("#aboutGrid").innerHTML = ABOUT.map(([h, p]) => `<div class="card"><h3>${h}</h3><p>${p}</p></div>`).join("");
+// Display all code example cards
 $("#codeList").innerHTML = EXAMPLES.map((e, i) =>
   `<article class="ex"><span class="topic">${e.topic}</span><h3>Example ${i + 1}: ${e.t}</h3>${codeBlock(i)}<p><strong>Explanation:</strong> ${e.why}</p></article>`).join("");
 
+// Shows glossary cards that match the search text (q); shows a "no terms" message when nothing matches
 function renderGloss(q = "") {
   const f = GLOSSARY.filter(([t, d]) => (t + " " + d).toLowerCase().includes(q.toLowerCase()));
   $("#glossList").innerHTML = f.map(([t, d, ex]) =>
     `<div class="gcard"><h3>${t}</h3><p>${d}</p><code>${esc(ex)}</code></div>`).join("");
   $("#glossEmpty").hidden = f.length > 0;
 }
+// Show the full glossary when the page loads
 renderGloss();
+// Re-filter the glossary every time the user types in the search box
 $("#glossSearch").addEventListener("input", (e) => renderGloss(e.target.value.trim()));
 
 /* ---------- Modules, lessons, progress ---------- */
+// Draws the module cards; completed modules get the green "Completed" style
 function renderModules() {
   $("#moduleGrid").innerHTML = MODULES.map((m, i) =>
     `<div class="mcard ${done.has(i) ? "done" : ""}"><h3>Module ${i + 1}: ${m.t}</h3><p>${m.d}</p>${done.has(i) ? '<span class="badge">✓ Completed</span>' : ""}<button class="btn primary small" data-lesson="${i}">View Lesson</button></div>`).join("");
 }
+// Fills the lesson panel for module i, then scrolls to it
 function openLesson(i) {
   const m = MODULES[i], p = $("#lessonPanel");
   p.innerHTML = `<h2>Module ${i + 1}: ${m.t}</h2><p>${m.d}</p>
@@ -181,6 +211,7 @@ function openLesson(i) {
   <button class="btn primary" data-complete="${i}">${done.has(i) ? "Mark as not complete" : "Mark as complete"}</button>`;
   p.scrollIntoView({ behavior: "smooth", block: "start" }); p.focus({ preventScroll: true });
 }
+// Updates percentage, progress bar, checklist and module cards from the done set
 function renderProgress() {
   const pct = Math.round((done.size / MODULES.length) * 100);
   $("#progressText").textContent = pct + "%"; $("#barFill").style.width = pct + "%"; $("#bar").setAttribute("aria-valuenow", pct);
@@ -188,18 +219,25 @@ function renderProgress() {
     `<li><input type="checkbox" id="chk${i}" data-chk="${i}" ${done.has(i) ? "checked" : ""}><label for="chk${i}">Module ${i + 1}: ${m.t}</label></li>`).join("");
   renderModules();
 }
+// Fills the "What You Will Learn" list using each module's first objective
 $("#outcomes").innerHTML = MODULES.map((m) => `<li>${m.o[0]}.</li>`).join("");
+// Marks a module complete or not complete, saves it, and refreshes the display
 function toggleDone(i) { done.has(i) ? done.delete(i) : done.add(i); saveDone(); renderProgress(); }
+// Reset progress button: clears all completed modules and the lesson panel
 $("#resetProgress").addEventListener("click", () => { done.clear(); saveDone(); renderProgress(); $("#lessonPanel").innerHTML = '<p class="muted">Select a module above to open its lesson here.</p>'; });
 
+// One click listener for the whole page (event delegation): handles View Lesson, Mark complete, and Copy Code buttons using their data-* attributes
 document.addEventListener("click", (e) => {
   const t = e.target;
   if (t.dataset.lesson) openLesson(+t.dataset.lesson);
   if (t.dataset.complete) { const i = +t.dataset.complete; toggleDone(i); openLessonSilent(i); }
   if (t.dataset.copy) copyCode(EXAMPLES[+t.dataset.copy].code, t);
 });
+// Handles clicking a checkbox in the progress checklist
 document.addEventListener("change", (e) => { if (e.target.dataset.chk) toggleDone(+e.target.dataset.chk); });
+// Re-draws the lesson (to update the button text) but keeps the current scroll position
 function openLessonSilent(i) { const y = scrollY; openLesson(i); scrollTo(0, y); }
+// Copies code to the clipboard and briefly changes the button to "Copied!". Uses a fallback method when the Clipboard API is unavailable (e.g. opening the file locally)
 function copyCode(text, btn) {
   const ok = () => { btn.textContent = "Copied!"; setTimeout(() => (btn.textContent = "Copy Code"), 1500); };
   const fallback = () => { const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); ok(); } catch (x) { btn.textContent = "Press Ctrl+C"; } ta.remove(); };
@@ -207,29 +245,42 @@ function copyCode(text, btn) {
 }
 
 /* ---------- Videos ---------- */
+// Video info for lessons 1-9 reuses the matching module content, keeping videos and lessons consistent
 const VIDEO_META = MODULES.map((m, i) => ({ t: `${m.t}`, topic: m.t, d: m.d, o: m.o, p: m.p }));
+// Lesson 10: Recap and Conclusion
 VIDEO_META.push({ t: "Recap and Conclusion", topic: "Review of Modules 1 to 9", d: "Review the main ideas from all Java Fundamentals lessons.",
   o: ["Recall the key ideas of each module", "Plan what to practice next"], p: ["Practice the code examples yourself", "Take the quiz to check your understanding"] });
+// Index of the video currently selected
 let currentVideo = 0;
+// Chooses what to show: a placeholder, a direct video file (<video>), or a YouTube embed (<iframe>), depending on the source text
 function videoHTML(src) {
   if (/VIDEO_ID|VIDEO_URL/.test(src)) return `<div class="ph"><div><h3 style="color:#fff">Video placeholder</h3><p>Replace <code>${src}</code> in <code>VIDEO_SOURCES</code> (script.js) with your video.</p></div></div>`;
-  if (/^https?:\/\/.+\.(mp4|webm|ogg)(\?.*)?$/i.test(src)) return `<video controls preload="metadata" src="${src}"></video>`;
+  if (/\.(mp4|webm|ogg)(\?.*)?(#.*)?$/i.test(src)) return `<video controls preload="metadata" src="${src}"></video>`; // full URL or local file path like "videos/lesson1.mp4"
+  const m = src.match(/(?:youtu\.be\/|v=|embed\/)([\w-]{11})/); if (m) src = m[1]; // also accepts a full YouTube link
   return `<iframe src="https://www.youtube.com/embed/${encodeURIComponent(src)}" title="Java lesson video" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
 }
+// Switches to video i without reloading: updates the player, the info text, and highlights the playlist item
 function setVideo(i) {
   currentVideo = i; const v = VIDEO_META[i];
   $("#videoPlayer").innerHTML = videoHTML(VIDEO_SOURCES[i]);
   $("#videoInfo").innerHTML = `<span class="topic">Lesson ${i + 1} of ${VIDEO_META.length} · ${v.topic}</span><h3>${v.t}</h3><p>${v.d}</p><h4>Learning objectives</h4>${list(v.o)}<h4>Important points to remember</h4>${list(v.p)}`;
   document.querySelectorAll("#playlist button").forEach((b, j) => b.setAttribute("aria-current", j === i));
 }
+// Build the playlist buttons
 $("#playlist").innerHTML = VIDEO_META.map((v, i) => `<li><button data-video="${i}">${i + 1}. ${v.t}</button></li>`).join("");
+// Clicking a playlist button loads that video
 $("#playlist").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) setVideo(+b.dataset.video); });
+// Start with lesson 1 selected
 setVideo(0);
 
 /* ---------- Quiz ---------- */
+// Quiz state: level = chosen difficulty, qi = current question number, score = correct answers, answered = true once the current question has been answered (prevents double-scoring)
 let level = "Beginner", qi = 0, score = 0, answered = false;
+// Create the difficulty buttons
 $("#levelTabs").innerHTML = Object.keys(QUIZ).map((l) => `<button role="tab" data-level="${l}">${l}</button>`).join("");
+// Choosing a level restarts the quiz at question 1 with score 0
 $("#levelTabs").addEventListener("click", (e) => { if (e.target.dataset.level) { level = e.target.dataset.level; qi = 0; score = 0; renderQuiz(); } });
+// Shows the current question, or the final score and Retake button once all questions are done
 function renderQuiz() {
   document.querySelectorAll("#levelTabs button").forEach((b) => b.setAttribute("aria-selected", b.dataset.level === level));
   const qs = QUIZ[level], box = $("#quizBox"); answered = false;
@@ -241,6 +292,7 @@ function renderQuiz() {
   box.innerHTML = `<p class="muted">Question ${qi + 1} of ${qs.length}</p><h3>${esc(q)}</h3><div class="opts">${opts.map((o, i) => `<button class="opt" data-opt="${i}">${esc(o)}</button>`).join("")}</div><div id="fb"></div>`;
   box.querySelectorAll(".opt").forEach((b) => (b.onclick = () => answer(+b.dataset.opt)));
 }
+// Checks the chosen option: locks the buttons, marks correct/wrong, adds 1 to the score if right, and shows feedback and the Next button
 function answer(i) {
   if (answered) return; answered = true;
   const [, opts, right, why] = QUIZ[level][qi];
@@ -249,21 +301,29 @@ function answer(i) {
   $("#fb").innerHTML = `<div class="fb"><strong>${i === right ? "Correct!" : "Incorrect."}</strong> Correct answer: ${esc(opts[right])}. ${why}</div><button class="btn primary small" id="next">${qi + 1 === QUIZ[level].length ? "See score" : "Next question"}</button>`;
   $("#next").onclick = () => { qi++; renderQuiz(); };
 }
+// Show the first quiz question when the page loads
 renderQuiz();
 
 /* ---------- Nav, scroll spy, back to top ---------- */
+// Mobile menu: the hamburger toggles the "open" class and aria-expanded (for accessibility)
 const burger = $("#burger"), menu = $("#menu");
 burger.addEventListener("click", () => burger.setAttribute("aria-expanded", menu.classList.toggle("open")));
+// Close the mobile menu after a link is tapped
 menu.addEventListener("click", (e) => { if (e.target.tagName === "A") { menu.classList.remove("open"); burger.setAttribute("aria-expanded", "false"); } });
+// All page sections, used to work out which one is on screen
 const secs = [...document.querySelectorAll("main section[id], footer[id]")];
+// Runs on scroll: highlights the nav link of the section in view and shows/hides the back-to-top button
 function onScroll() {
   let cur = secs[0].id;
   secs.forEach((s) => { if (s.getBoundingClientRect().top <= 100) cur = s.id; });
   if (innerHeight + scrollY >= document.body.scrollHeight - 4) cur = "contact";
   if (cur === "glossary" || cur === "progress") cur = cur === "glossary" ? "examples" : "quiz";
   document.querySelectorAll(".menu a").forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + cur));
+  // Back-to-top button scrolls smoothly to the top
   $("#toTop").hidden = scrollY < 500;
 }
+// Listen for scrolling (passive: true keeps scrolling smooth)
 addEventListener("scroll", onScroll, { passive: true }); onScroll();
 $("#toTop").addEventListener("click", () => scrollTo({ top: 0, behavior: "smooth" }));
+// Initial draw of progress, checklist and module cards
 renderProgress();
