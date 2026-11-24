@@ -207,6 +207,21 @@ pre{margin:0;font:.9rem/1.6 Consolas,"Courier New",monospace;overflow-x:auto;whi
 .c{color:#7b8aa6;font-style:italic}
 .n{color:#7cc4ff}
 
+/* ---------- 8b. "TRY IT" CODE RUNNER (Code Examples section) ---------- */
+
+/* Collapsible panel under each example; the browser handles open/close with <details> */
+.try{margin-top:14px;border:2px solid #dde4ef;border-radius:12px;padding:10px 16px;background:#fbfcfe}
+.try summary{cursor:pointer;font-weight:600;color:var(--navy);min-height:32px}
+.try label{display:block;margin:12px 0 4px;font-size:.9rem;font-weight:600;color:var(--muted)}
+
+/* Editable code box and input box: dark editor look, monospace, scroll sideways for long lines */
+.ed,.inp{width:100%;background:var(--code);color:#e6edf7;border:0;border-radius:10px;padding:12px 14px;font:.9rem/1.6 Consolas,"Courier New",monospace;resize:vertical;white-space:pre;overflow:auto;tab-size:4}
+.ed:focus,.inp:focus{outline:3px solid var(--orange)}
+
+/* Output console: terminal-style green text; .err shows compile errors and exceptions in red */
+.term{margin-top:12px;background:#0a0f1c;color:#9ff0b5;padding:12px 14px;border-radius:10px;white-space:pre-wrap;min-height:48px}
+.err{color:#ff8a8a}
+
 /* ---------- 9. VIDEO SECTION ---------- */
 
 /* Two columns: big video on the left, 330px playlist on the right (stacks on smaller screens) */
