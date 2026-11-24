@@ -202,7 +202,8 @@ function openLesson(i) {
   <h3>Learning objectives</h3>${list(m.o)}<h3>Important concepts</h3>${list(m.c)}
   <h3>Simple explanation</h3><p>${m.s}</p><h3>Code example${m.ex.length > 1 ? "s" : ""}</h3>${m.ex.map(codeBlock).join("")}
   <h3>Important points to remember</h3>${list(m.p)}
-  <button class="btn primary" data-complete="${i}">${done.has(i) ? "Mark as not complete" : "Mark as complete"}</button>`;
+  <div class="btns"><button class="btn primary${done.has(i) ? " is-done" : ""}" data-complete="${i}">${done.has(i) ? "✓ Completed (click to undo)" : "Mark as complete"}</button>
+  ${done.has(i) ? (i < MODULES.length - 1 ? `<button class="btn next" data-next="${i + 1}">Next module →</button>` : `<a class="btn next" href="#quiz">Take the quiz →</a>`) : ""}</div>`; // the next button only appears once this module is marked complete
   p.scrollIntoView({ behavior: "smooth", block: "start" }); p.focus({ preventScroll: true });
 }
 // Updates percentage, progress bar, checklist and module cards from the done set
@@ -224,6 +225,7 @@ $("#resetProgress").addEventListener("click", () => { done.clear(); saveDone(); 
 document.addEventListener("click", (e) => {
   const t = e.target;
   if (t.dataset.lesson) openLesson(+t.dataset.lesson);
+  if (t.dataset.next) openLesson(+t.dataset.next); // Next module button: opens the following lesson
   if (t.dataset.complete) { const i = +t.dataset.complete; toggleDone(i); openLessonSilent(i); }
   if (t.dataset.copy) copyCode(EXAMPLES[+t.dataset.copy].code, t);
 });
@@ -277,10 +279,14 @@ $("#levelTabs").addEventListener("click", (e) => { if (e.target.dataset.level) {
 // Shows the current question, or the final score and Retake button once all questions are done
 function renderQuiz() {
   document.querySelectorAll("#levelTabs button").forEach((b) => b.setAttribute("aria-selected", b.dataset.level === level));
-  const qs = QUIZ[level], box = $("#quizBox"); answered = false;
+  const qs = QUIZ[level], box = $("#quizBox");
+  const levels = Object.keys(QUIZ), nextLevel = levels[levels.indexOf(level) + 1]; // undefined after the last level
+  answered = false; // a new question is shown, so answering is allowed again
   if (qi >= qs.length) {
-    box.innerHTML = `<h3>${level} quiz complete</h3><p class="score">${score} / ${qs.length}</p><p>${score === qs.length ? "Perfect score. Great work!" : "Review the lessons and try again."}</p><button class="btn primary" id="retake">Retake Quiz</button>`;
-    $("#retake").onclick = () => { qi = 0; score = 0; renderQuiz(); }; return;
+    box.innerHTML = `<h3>${level} quiz complete</h3><p class="score">${score} / ${qs.length}</p><p>${score === qs.length ? "Perfect score. Great work!" : "Review the lessons and try again."}</p><div class="btns"><button class="btn primary" id="retake">Retake Quiz</button>${nextLevel ? `<button class="btn next" id="nextLevel">Next level: ${nextLevel} →</button>` : ""}</div>${nextLevel ? "" : "<p>You have finished all three levels. Well done!</p>"}`;
+    $("#retake").onclick = () => { qi = 0; score = 0; renderQuiz(); };
+    if (nextLevel) $("#nextLevel").onclick = () => { level = nextLevel; qi = 0; score = 0; renderQuiz(); }; // go to the next difficulty level
+    return;
   }
   const [q, opts] = qs[qi];
   box.innerHTML = `<p class="muted">Question ${qi + 1} of ${qs.length}</p><h3>${esc(q)}</h3><div class="opts">${opts.map((o, i) => `<button class="opt" data-opt="${i}">${esc(o)}</button>`).join("")}</div><div id="fb"></div>`;

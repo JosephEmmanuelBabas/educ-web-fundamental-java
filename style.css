@@ -121,6 +121,14 @@ pre code{background:none;padding:0;border-radius:0;color:inherit}
 .btn.primary{background:var(--orange);color:var(--navy)}
 .btn.primary:hover{background:#ffad47}
 
+/* Completed state: the lesson's "Mark as complete" button turns green after it is clicked (class added by openLesson in script.js) */
+.btn.primary.is-done{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.primary.is-done:hover{background:#17a057}
+
+/* "Next module" / "Take the quiz" button: solid navy, shown beside the green Completed button */
+.btn.next{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.next:hover{background:var(--navy2);border-color:var(--navy2)}
+
 /* Ghost = outlined button with transparent fill (secondary actions) */
 .btn.ghost{background:transparent;color:#fff}
 .btn.ghost:hover{background:#ffffff1f}
