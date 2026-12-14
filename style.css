@@ -1,363 +1,325 @@
 /* =====================================================================
-   JAVA FUNDAMENTALS - style.css
-   Sections: 1 Variables/Base · 2 Navigation · 3 Hero · 4 Buttons ·
-   5 Code editor · 6 Cards & Modules · 7 Lessons · 8 Code examples ·
-   9 Videos · 10 Glossary · 11 Quiz · 12 Progress · 13 Footer ·
-   14 Back-to-top · 15 Responsive · 16 Accessibility
+   JAVA FUNDAMENTALS — refreshed visual system
+   Design principles: clear hierarchy, consistent repetition, alignment,
+   strong contrast, meaningful whitespace, proximity, and responsive layout.
    ===================================================================== */
 
-/* ---------- 1. VARIABLES & BASE ---------- */
-
-/* CSS variables: change a color here and it updates the whole site */
-:root{
-  --navy:#0f2142;    /* primary dark navy: nav, headings, footer */
-  --navy2:#1b3563;   /* lighter navy: hover states, gradients */
-  --orange:#f89820;  /* Java-inspired accent: buttons, highlights */
-  --blue:#dff0fb;    /* light blue accent: feedback boxes, inline code */
-  --bg:#fff;         /* main page background */
-  --alt:#f3f6fb;     /* light grey-blue for alternating sections */
-  --text:#26303f;    /* default body text */
-  --muted:#5d6a7e;   /* softer text for descriptions */
-  --ok:#1a8f4c;      /* green: correct / completed */
-  --bad:#c63b3b;     /* red: incorrect answers */
-  --r:14px;          /* shared border-radius for rounded cards */
-  --code:#0d1526;    /* dark background for code editor blocks */
+:root {
+  color-scheme: light;
+  --navy: #14243d;
+  --navy-2: #1d3558;
+  --ink: #202c3d;
+  --muted: #66758a;
+  --orange: #ff9f36;
+  --orange-dark: #e9871d;
+  --blue-soft: #eaf2fb;
+  --canvas: #f5f7fb;
+  --surface: #ffffff;
+  --line: #e2e8f0;
+  --ok: #16834a;
+  --ok-soft: #e9f7ef;
+  --bad: #c33d43;
+  --bad-soft: #fff0f0;
+  --code: #101a2b;
+  --radius: 18px;
+  --shadow-sm: 0 5px 18px rgba(20, 36, 61, .06);
+  --shadow-md: 0 18px 48px rgba(20, 36, 61, .13);
+  --content: 1180px;
 }
 
-/* Makes width/height include padding and border so layouts don't overflow */
-*{box-sizing:border-box}
-
-/* Smooth scrolling when clicking nav links and buttons */
-html{scroll-behavior:smooth}
-
-/* Page-wide font, colors and line spacing; overflow-x stops sideways scrolling */
-body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--text);background:var(--bg);line-height:1.6;overflow-x:hidden}
-
-/* Leaves room for the sticky nav so section titles aren't hidden when jumping to them */
-section[id]{scroll-margin-top:68px}
-
-/* Heading color and spacing */
-h1,h2,h3,h4{color:var(--navy);line-height:1.2;margin:0 0 .6em}
-
-/* clamp() scales heading sizes smoothly between small and large screens */
-h1{font-size:clamp(2rem,5vw,3.2rem)}
-h2{font-size:clamp(1.6rem,3.5vw,2.2rem)}
-
-/* Default link color */
-a{color:var(--navy2)}
-
-/* Inline code snippets (e.g. file names) get a light blue badge look */
-code{background:var(--blue);padding:.1em .35em;border-radius:5px}
-
-/* Fix: code inside the dark code blocks must NOT get the light-blue badge above.
-   Without this, the light text sat on a light-blue background and was unreadable. */
-pre code{background:none;padding:0;border-radius:0;color:inherit}
-
-/* .wrap = centered content container (max 1120px, 92% on small screens); .narrow = tighter container for quiz/progress */
-.wrap{width:min(1120px,92%);margin:0 auto}
-.narrow{width:min(780px,92%)}
-
-/* .sec = standard section spacing; .alt = alternate background color for rhythm */
-.sec{padding:72px 0}
-.alt{background:var(--alt)}
-
-/* Grey text for intro lines and empty-state messages */
-.lead,.muted{color:var(--muted)}
-
-/* Screen-reader-only text: hidden visually but still read by assistive tech (used for the glossary label) */
-.sr{position:absolute;left:-9999px}
-
-/* ---------- 2. NAVIGATION BAR ---------- */
-
-/* Sticky navy bar that stays at the top while scrolling; z-index keeps it above content */
-.nav{position:sticky;top:0;z-index:50;background:var(--navy);box-shadow:0 2px 10px #0003}
-
-/* Lays out logo and menu on one row; relative lets the mobile menu position under it */
-.nav-in{display:flex;align-items:center;justify-content:space-between;min-height:62px;position:relative}
-
-/* Logo text and icon aligned side by side */
-.logo{color:#fff;font-weight:700;text-decoration:none;display:flex;align-items:center;gap:8px;font-size:1.1rem}
-
-/* Your logo image (nav and footer): fixed height, width adjusts automatically so it is not stretched */
-.logo-img{height:38px;width:auto;border-radius:8px;display:block}
-
-/* Orange rounded square behind the coffee-cup icon */
-.logo-mark{background:var(--orange);border-radius:10px;padding:2px 8px}
-
-/* Horizontal menu on desktop */
-.menu{display:flex;gap:4px}
-
-/* Pill-shaped nav links with a smooth color change */
-.menu a{color:#cfd8ea;text-decoration:none;padding:8px 12px;border-radius:999px;font-size:.93rem;transition:.2s}
-
-/* Hover color, and the orange "active" style for the section currently in view (set by JS) */
-.menu a:hover{background:var(--navy2);color:#fff}
-.menu a.active{background:var(--orange);color:var(--navy);font-weight:600}
-
-/* Hamburger button: hidden on desktop, shown on mobile (see section 15). 44px min size = touch-friendly */
-.burger{display:none;background:none;border:0;color:#fff;font-size:1.7rem;min-width:44px;min-height:44px;cursor:pointer}
-
-/* ---------- 3. HERO SECTION ---------- */
-
-/* Navy gradient banner with light text for the homepage intro */
-.hero{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#dbe5f7;padding:80px 0}
-
-/* White headline and subtitle for contrast on the dark background */
-.hero h1{color:#fff}
-.sub{font-size:1.15rem;color:#fff}
-
-/* Two columns: text on the left, code illustration on the right */
-.hero-in{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
-
-/* Holds the Start Learning / Watch Introduction buttons; wraps on small screens */
-.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
-
-/* ---------- 4. BUTTONS ---------- */
-
-/* Base button style: rounded pill, orange border, 44px min height for touch, smooth hover */
-.btn{display:inline-block;border:2px solid var(--orange);border-radius:999px;padding:12px 24px;font:600 1rem inherit;font-family:inherit;text-decoration:none;cursor:pointer;min-height:44px;transition:.2s}
-
-/* Primary = solid orange button (main actions) */
-.btn.primary{background:var(--orange);color:var(--navy)}
-.btn.primary:hover{background:#ffad47}
-
-/* Completed state: the lesson's "Mark as complete" button turns green after it is clicked (class added by openLesson in script.js) */
-.btn.primary.is-done{background:var(--ok);border-color:var(--ok);color:#fff}
-.btn.primary.is-done:hover{background:#17a057}
-
-/* "Next module" / "Take the quiz" button: solid navy, shown beside the green Completed button */
-.btn.next{background:var(--navy);border-color:var(--navy);color:#fff}
-.btn.next:hover{background:var(--navy2);border-color:var(--navy2)}
-
-/* Ghost = outlined button with transparent fill (secondary actions) */
-.btn.ghost{background:transparent;color:#fff}
-.btn.ghost:hover{background:#ffffff1f}
-
-/* On light sections, ghost buttons need navy text instead of white */
-.sec .btn.ghost{color:var(--navy)}
-.sec .btn.ghost:hover{background:var(--blue)}
-
-/* Smaller button variant used inside cards and quiz */
-.btn.small{padding:8px 16px;font-size:.9rem}
-
-/* ---------- 5. CODE EDITOR LOOK (shared by hero + examples) ---------- */
-
-/* Dark editor-style box with rounded corners */
-.editor,.code{background:var(--code);color:#e6edf7;border-radius:var(--r);overflow:hidden}
-
-/* Hero illustration: padding, drop shadow and orange top stripe */
-.editor{padding:14px 18px;box-shadow:0 20px 40px #0006;border-top:4px solid var(--orange)}
-
-/* Three colored dots imitating window buttons (red, yellow, green) */
-.dots i{display:inline-block;width:11px;height:11px;border-radius:50%;background:#ff6b6b;margin-right:6px}
-.dots i:nth-child(2){background:#ffd166}
-.dots i:nth-child(3){background:#5ad69b}
-
-/* Monospace code text; overflow-x scrolls long lines instead of breaking the layout; white-space keeps indentation */
-pre{margin:0;font:.9rem/1.6 Consolas,"Courier New",monospace;overflow-x:auto;white-space:pre}
-
-/* ---------- 6. GRID, CARDS & MODULE CARDS ---------- */
-
-/* Responsive grid: as many 250px+ columns as fit, which is why cards stack on mobile with no media query */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
-
-/* White rounded card with a soft border (About cards, quiz box, glossary cards, module cards) */
-.card,.mcard,.gcard{background:#fff;border-radius:var(--r);padding:22px;border:1px solid #dde4ef}
-
-/* Module card: vertical layout with an orange top stripe; lifts slightly on hover */
-.mcard{display:flex;flex-direction:column;gap:8px;border-top:4px solid var(--orange);transition:.2s}
-.mcard:hover{transform:translateY(-4px);box-shadow:0 10px 24px #0f21421f}
-
-/* flex:1 on the description pushes the View Lesson button to the bottom so all cards align */
-.mcard h3{margin:0}
-.mcard p{margin:0;color:var(--muted);flex:1}
-
-/* Completed modules turn the top stripe green and show a green "Completed" label */
-.mcard.done{border-top-color:var(--ok)}
-.badge{color:var(--ok);font-weight:600;font-size:.85rem}
-
-/* ---------- 7. LESSON PANEL ---------- */
-
-/* White panel under the module cards where the selected lesson appears; outline:none hides the focus ring set by JS */
-.lesson{margin-top:32px;background:#fff;border-radius:var(--r);padding:28px;border:1px solid #dde4ef;outline:none}
-.lesson h3{margin-top:1.2em}
-.lesson ul{padding-left:1.2em}
-
-/* ---------- 8. CODE EXAMPLES SECTION ---------- */
-
-/* Vertical list of example cards with spacing between them */
-.stack{display:grid;gap:24px}
-
-/* Each example sits in its own white card */
-.ex{background:#fff;border-radius:var(--r);padding:20px;border:1px solid #dde4ef}
-.ex h3{margin:0}
-
-/* Small orange label showing the related topic */
-.topic{color:var(--orange);font-weight:600;font-size:.9rem}
-
-/* Spacing around the code block */
-.code{margin:12px 0}
-
-/* Top bar of the code block: file name on the left, Copy Code button on the right */
-.code-bar{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#16223b;font-size:.85rem;color:#9fb0cc}
-.code pre{padding:14px}
-
-/* Orange Copy Code button */
-.copy{background:var(--orange);border:0;border-radius:8px;padding:6px 14px;font-weight:600;cursor:pointer;color:var(--navy);min-height:36px}
-
-/* Expected output box: terminal style with green text; pre-wrap keeps line breaks */
-.out{background:#0a0f1c;color:#9ff0b5;padding:10px 14px;border-radius:10px;font:.88rem/1.5 Consolas,monospace;white-space:pre-wrap}
-
-/* Syntax highlighting colors (classes added by JavaScript):
-   .k keywords, .s strings, .c comments, .n numbers */
-.k{color:#ff9d5c}
-.s{color:#9be37f}
-.c{color:#7b8aa6;font-style:italic}
-.n{color:#7cc4ff}
-
-/* ---------- 8b. "TRY IT" CODE RUNNER (Code Examples section) ---------- */
-
-/* Collapsible panel under each example; the browser handles open/close with <details> */
-.try{margin-top:14px;border:2px solid #dde4ef;border-radius:12px;padding:10px 16px;background:#fbfcfe}
-.try summary{cursor:pointer;font-weight:600;color:var(--navy);min-height:32px}
-.try label{display:block;margin:12px 0 4px;font-size:.9rem;font-weight:600;color:var(--muted)}
-
-/* Editable code box and input box: dark editor look, monospace, scroll sideways for long lines */
-.ed,.inp{width:100%;background:var(--code);color:#e6edf7;border:0;border-radius:10px;padding:12px 14px;font:.9rem/1.6 Consolas,"Courier New",monospace;resize:vertical;white-space:pre;overflow:auto;tab-size:4}
-.ed:focus,.inp:focus{outline:3px solid var(--orange)}
-
-/* Output console: terminal-style green text; .err shows compile errors and exceptions in red */
-.term{margin-top:12px;background:#0a0f1c;color:#9ff0b5;padding:12px 14px;border-radius:10px;white-space:pre-wrap;min-height:48px}
-.err{color:#ff8a8a}
-
-/* ---------- 9. VIDEO SECTION ---------- */
-
-/* Two columns: big video on the left, 330px playlist on the right (stacks on smaller screens) */
-.vgrid{display:grid;grid-template-columns:1fr 330px;gap:24px;align-items:start}
-
-/* Responsive 16:9 video frame that scales with its container */
-.ratio{position:relative;aspect-ratio:16/9;background:var(--navy);border-radius:var(--r);overflow:hidden}
-
-/* Makes the YouTube iframe or <video> fill the whole 16:9 frame */
-.ratio iframe,.ratio video{position:absolute;inset:0;width:100%;height:100%;border:0}
-
-/* Centered "Video placeholder" message shown until you add a real video */
-.ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#cfd8ea;padding:20px}
-
-/* Spacing and list style for the title/description/objectives under the video */
-.vinfo{padding:18px 0}
-.vinfo ul{padding-left:1.2em}
-
-/* Playlist: removes bullets and stacks the lesson buttons with gaps */
-.playlist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-
-/* Each playlist item is a full-width clickable button */
-.playlist button{width:100%;text-align:left;background:#fff;border:2px solid #dde4ef;border-radius:12px;padding:10px 14px;font:inherit;cursor:pointer;min-height:44px;transition:.2s}
-.playlist button:hover{border-color:var(--orange)}
-
-/* The currently playing lesson is highlighted in navy (aria-current is set by JS) */
-.playlist button[aria-current=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
-
-/* ---------- 10. GLOSSARY ---------- */
-
-/* Wide, rounded search bar */
-.search{width:100%;padding:14px 18px;font:inherit;border:2px solid #cfd8ea;border-radius:999px;margin:0 0 20px}
-
-/* Glossary card text: term title, muted definition */
-.gcard h3{font-size:1.05rem;margin-bottom:.3em}
-.gcard p{margin:.2em 0;color:var(--muted)}
-
-/* ---------- 11. QUIZ ---------- */
-
-/* Row of difficulty buttons (Beginner / Intermediate / Advanced) */
-.tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
-.tabs button{border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:8px 18px;font:600 .95rem inherit;font-family:inherit;cursor:pointer;min-height:44px}
-
-/* Selected difficulty level is filled with navy */
-.tabs button[aria-selected=true]{background:var(--navy);color:#fff}
-
-/* Stack of answer choices */
-.opts{display:grid;gap:10px;margin:16px 0}
-
-/* Individual answer button; hover highlight only works while the question is unanswered */
-.opt{text-align:left;background:#fff;border:2px solid #cfd8ea;border-radius:12px;padding:12px 16px;font:inherit;cursor:pointer;min-height:44px}
-.opt:hover:not(:disabled){border-color:var(--orange)}
-
-/* Feedback colors: green for the correct answer, red for a wrong choice */
-.opt.right{border-color:var(--ok);background:#e8f7ee}
-.opt.wrong{border-color:var(--bad);background:#fdeaea}
-
-/* Light blue box with "Correct/Incorrect" and the explanation */
-.fb{padding:12px 16px;border-radius:12px;background:var(--blue);margin-bottom:12px}
-
-/* Large final score number */
-.score{font-size:2.4rem;font-weight:700;color:var(--navy)}
-
-/* ---------- 12. LEARNING PROGRESS ---------- */
-
-/* Indented list of learning outcomes */
-.outcomes{padding-left:1.2em}
-
-/* Progress bar track (grey, rounded) */
-.bar{height:16px;background:#dde4ef;border-radius:999px;overflow:hidden;margin-bottom:16px}
-
-/* Orange fill; its width is set by JS and animates smoothly */
-#barFill{height:100%;width:0;background:linear-gradient(90deg,var(--orange),#ffc15c);transition:width .4s}
-
-/* Checklist of modules: responsive columns, no bullets */
-.check{list-style:none;padding:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
-.check li{display:flex;gap:10px;align-items:center;padding:10px 14px;border-radius:10px;background:var(--alt)}
-
-/* Bigger green checkboxes */
-.check input{width:20px;height:20px;accent-color:var(--ok)}
-
-/* ---------- 13. FOOTER ---------- */
-
-/* Navy footer with light text */
-.foot{background:var(--navy);color:#b8c5de;padding:48px 0 20px}
-
-/* Three footer columns: brand, quick links, contact */
-.fgrid{display:grid;grid-template-columns:2fr 1fr 1.5fr;gap:30px}
-.foot h4{color:#fff}
-
-/* Footer links stacked vertically; turn orange on hover (the :not(.logo) keeps the logo's own style) */
-.foot a:not(.logo){display:block;color:#b8c5de;text-decoration:none;padding:3px 0}
-.foot a:hover{color:var(--orange)}
-
-/* Copyright line spanning the full width, separated by a thin line */
-.fine{grid-column:1/-1;border-top:1px solid #ffffff22;padding-top:16px;font-size:.88rem;margin:0}
-
-/* ---------- 14. BACK-TO-TOP BUTTON ---------- */
-
-/* Round orange button fixed to the bottom-right corner; JS shows it after scrolling down */
-.totop{position:fixed;right:18px;bottom:18px;width:48px;height:48px;border-radius:50%;border:0;background:var(--orange);color:var(--navy);font-size:1.4rem;cursor:pointer;box-shadow:0 6px 16px #0004;z-index:40}
-
-/* ---------- 15. RESPONSIVE DESIGN ---------- */
-
-/* Tablet (up to 900px): hero, video+playlist and footer become single columns; less section padding */
-@media(max-width:900px){
-  .hero-in,.vgrid,.fgrid{grid-template-columns:1fr}
-  .sec{padding:52px 0}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--canvas);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Mobile (up to 760px) */
-@media(max-width:760px){
-  /* Show the hamburger button */
-  .burger{display:block}
-  /* Menu becomes a hidden dropdown that stacks links vertically */
-  .menu{display:none;position:absolute;top:62px;left:-4%;right:-4%;background:var(--navy);flex-direction:column;padding:10px 4%}
-  /* JS adds .open to reveal the dropdown; bigger tap targets for links */
-  .menu.open{display:flex}
-  .menu a{padding:14px}
-  /* Full-width buttons and tighter lesson padding for phones */
-  .btn{width:100%;text-align:center}
-  .lesson{padding:18px}
+button, input, textarea { font: inherit; }
+.skip-link { position: fixed; top: 12px; left: 12px; z-index: 100; padding: 10px 14px; color: var(--navy); background: #fff; border: 2px solid var(--orange); border-radius: 9px; font-weight: 750; text-decoration: none; transform: translateY(-160%); }
+.skip-link:focus { transform: translateY(0); }
+button, a { -webkit-tap-highlight-color: transparent; }
+a { color: var(--navy-2); }
+img { max-width: 100%; }
+
+h1, h2, h3, h4 { color: var(--navy); line-height: 1.2; letter-spacing: -.025em; }
+h1 { margin: 0 0 20px; font-size: clamp(2.45rem, 5.2vw, 4.35rem); line-height: 1.06; font-weight: 800; }
+h2 { margin: 0 0 12px; font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 780; }
+h3 { margin: 0 0 9px; font-size: 1.18rem; font-weight: 720; }
+h4 { margin: 22px 0 8px; font-size: 1rem; font-weight: 700; }
+p { margin: 0 0 14px; }
+code:not(pre code) { padding: .15em .42em; color: #9b4e05; background: #fff1df; border: 1px solid #ffe0b8; border-radius: 6px; font-size: .9em; }
+pre { margin: 0; overflow-x: auto; white-space: pre; font: .9rem/1.75 "SFMono-Regular", Consolas, "Liberation Mono", monospace; tab-size: 4; }
+pre code { padding: 0; color: inherit; background: none; border: 0; }
+
+.wrap { width: min(var(--content), calc(100% - 48px)); margin: 0 auto; }
+.narrow { width: min(820px, calc(100% - 48px)); }
+.sec { padding: 88px 0; background: var(--surface); }
+.sec.alt { background: var(--canvas); }
+.sec > .wrap > h2 { max-width: 780px; }
+.lead { max-width: 760px; margin: 0 0 30px; color: var(--muted); font-size: 1.03rem; }
+.muted { color: var(--muted); }
+.eyebrow {
+  margin: 0 0 12px;
+  color: var(--orange-dark);
+  font-size: .73rem;
+  font-weight: 800;
+  letter-spacing: .15em;
+  line-height: 1.4;
+  text-transform: uppercase;
 }
+.sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
-/* ---------- 16. ACCESSIBILITY ---------- */
+/* Navigation: a stable dark anchor, with the active location clearly indicated. */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  color: #fff;
+  background: rgba(16, 29, 49, .96);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  box-shadow: 0 5px 24px rgba(8, 17, 31, .16);
+  backdrop-filter: blur(16px);
+}
+.nav-in { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; position: relative; }
+.logo { display: inline-flex; align-items: center; gap: 11px; color: #fff; text-decoration: none; font-size: 1rem; font-weight: 780; letter-spacing: -.02em; white-space: nowrap; }
+.logo-img { display: block; width: 39px; height: 39px; object-fit: contain; border-radius: 11px; }
+.menu { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 3px; }
+.menu a { padding: 9px 11px; border-radius: 9px; color: #c5d0df; text-decoration: none; font-size: .84rem; font-weight: 620; transition: color .18s ease, background .18s ease; }
+.menu a:hover, .menu a.active { color: #fff; background: rgba(255,255,255,.11); }
+.menu a.active { box-shadow: inset 0 -2px 0 var(--orange); }
+.burger { display: none; min-width: 44px; min-height: 44px; color: #fff; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); border-radius: 12px; font-size: 1.4rem; cursor: pointer; }
 
-/* Visible orange focus ring for keyboard users on inputs, buttons and links */
-.search:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+/* Hero: one strong focal point, balanced by a code sample that reinforces the topic. */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(76px, 9vw, 126px) 0 104px;
+  color: #d9e4f2;
+  background:
+    radial-gradient(circle at 82% 22%, rgba(255,159,54,.18), transparent 25%),
+    radial-gradient(circle at 12% 100%, rgba(64,113,174,.2), transparent 36%),
+    linear-gradient(125deg, #101d31 0%, #172c49 54%, #203d62 100%);
+}
+.hero::after { content: ""; position: absolute; z-index: -1; width: 520px; height: 520px; right: -250px; bottom: -350px; border: 1px solid rgba(255,255,255,.09); border-radius: 50%; box-shadow: 0 0 0 48px rgba(255,255,255,.025), 0 0 0 96px rgba(255,255,255,.02); }
+.hero-in { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(360px, .92fr); align-items: center; gap: clamp(36px, 6vw, 82px); }
+.hero h1 { max-width: 720px; color: #fff; }
+.hero h1 span { color: var(--orange); }
+.hero .sub { max-width: 650px; margin-bottom: 14px; color: #f3f6fb; font-size: clamp(1.08rem, 1.7vw, 1.25rem); line-height: 1.65; }
+.hero-in > div:first-child > p:not(.eyebrow):not(.sub) { max-width: 610px; color: #b8c8dc; }
+.hero-eyebrow { color: #ffc071; }
+.btns { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 26px; }
+.hero-stats { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 34px; }
+.hero-stat { display: flex; align-items: center; gap: 9px; color: #c7d3e3; font-size: .82rem; }
+.hero-stat strong { color: #fff; font-size: 1.05rem; }
+.hero-stat-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 5px rgba(255,159,54,.12); }
+.editor { overflow: hidden; color: #e5edf8; background: rgba(9,17,30,.88); border: 1px solid rgba(255,255,255,.14); border-radius: 20px; box-shadow: 0 28px 70px rgba(0,0,0,.3); transform: rotate(1deg); }
+.editor-top { display: flex; align-items: center; justify-content: space-between; padding: 15px 19px; background: rgba(255,255,255,.045); border-bottom: 1px solid rgba(255,255,255,.08); }
+.dots { display: flex; align-items: center; gap: 7px; }
+.dots i { display: block; width: 10px; height: 10px; border-radius: 50%; background: #ff7777; }
+.dots i:nth-child(2) { background: #ffd166; }
+.dots i:nth-child(3) { background: #59d69a; }
+.editor-title { color: #92a4bd; font: .76rem/1.2 "SFMono-Regular", Consolas, monospace; }
+.editor pre { padding: 27px 26px 30px; font-size: clamp(.72rem, 1.15vw, .88rem); line-height: 2; }
+.editor-foot { padding: 11px 18px; color: #87a0bd; background: rgba(255,255,255,.035); border-top: 1px solid rgba(255,255,255,.08); font-size: .72rem; }
 
-/* Respects users who turn off animations in their device settings */
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* Buttons share one shape and predictable interaction states. */
+.btn { display: inline-flex; justify-content: center; align-items: center; gap: 8px; min-height: 46px; padding: 11px 20px; color: var(--navy); background: #fff; border: 1px solid transparent; border-radius: 11px; font-family: inherit; font-size: .93rem; font-weight: 750; line-height: 1.2; text-decoration: none; cursor: pointer; transition: transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease; }
+.btn:hover { transform: translateY(-2px); }
+.btn.primary { color: #1e2a3a; background: var(--orange); box-shadow: 0 7px 18px rgba(255,159,54,.2); }
+.btn.primary:hover { background: #ffb45f; box-shadow: 0 10px 22px rgba(255,159,54,.28); }
+.btn.primary.is-done { color: #fff; background: var(--ok); box-shadow: none; }
+.btn.primary.is-done:hover { background: #126d3d; }
+.btn.next { color: #fff; background: var(--navy); }
+.btn.next:hover { background: var(--navy-2); }
+.btn.ghost { color: #fff; background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.25); }
+.btn.ghost:hover { background: rgba(255,255,255,.14); }
+.sec .btn.ghost { color: var(--navy); background: #fff; border-color: var(--line); }
+.sec .btn.ghost:hover { background: var(--blue-soft); border-color: #c9d9ed; }
+.btn.small { min-height: 39px; padding: 9px 14px; font-size: .84rem; }
+
+/* Cards and grids use consistent edges, spacing, and subtle elevation. */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 18px; }
+.card, .mcard, .gcard { min-width: 0; padding: 25px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); }
+#aboutGrid .card { position: relative; overflow: hidden; }
+#aboutGrid .card::before { content: ""; display: block; width: 34px; height: 4px; margin: 0 0 21px; background: var(--orange); border-radius: 99px; }
+#aboutGrid .card p { margin: 0; color: var(--muted); font-size: .94rem; }
+.mcard { display: flex; flex-direction: column; align-items: flex-start; gap: 11px; min-height: 230px; padding: 24px; transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+.mcard:hover { transform: translateY(-4px); border-color: #cbd7e6; box-shadow: var(--shadow-md); }
+.mcard h3 { margin: 0; font-size: 1.08rem; }
+.mcard p { flex: 1; margin: 0; color: var(--muted); font-size: .92rem; }
+.mcard .btn { align-self: flex-start; margin-top: 4px; }
+.mcard.done { border-color: #c5e5d2; background: linear-gradient(180deg, #fff, #fbfffc); }
+.badge { display: inline-flex; align-items: center; gap: 5px; color: var(--ok); font-size: .78rem; font-weight: 750; }
+
+/* Lesson content is visually distinct but remains in the same learning flow. */
+.lesson { margin-top: 30px; padding: clamp(22px, 4vw, 38px); background: #fff; border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow-md); outline: none; }
+.lesson > h2 { padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+.lesson h3 { margin-top: 25px; }
+.lesson ul { padding-left: 1.25rem; color: var(--muted); }
+.lesson li { padding: 2px 0; }
+.lesson .btns { padding-top: 20px; border-top: 1px solid var(--line); }
+
+/* Code examples: editor, actions, explanation, and expected result are grouped by proximity. */
+.stack { display: grid; gap: 22px; }
+.ex { min-width: 0; padding: clamp(20px, 3vw, 28px); background: #fff; border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow-sm); }
+.ex h3 { margin: 7px 0 16px; }
+.topic { display: inline-flex; align-items: center; color: #a95a0b; font-size: .75rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+.code { overflow: hidden; margin: 16px 0; color: #e5edf8; background: var(--code); border: 1px solid #26344a; border-radius: 14px; }
+.code-bar { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 10px 14px; color: #aebbd0; background: #19263a; border-bottom: 1px solid rgba(255,255,255,.07); font-size: .8rem; }
+.code pre { padding: 18px; }
+.copy { min-height: 34px; padding: 6px 12px; color: #f7f9fc; background: #2a3a53; border: 1px solid #44546c; border-radius: 8px; font-size: .77rem; font-weight: 700; cursor: pointer; }
+.copy:hover { color: var(--navy); background: var(--orange); border-color: var(--orange); }
+.ex > p { color: var(--muted); }
+.out { overflow-x: auto; padding: 13px 16px; color: #a8efbd; background: #101a2b; border: 1px solid #25344a; border-radius: 12px; font: .84rem/1.7 "SFMono-Regular", Consolas, monospace; white-space: pre-wrap; }
+.k { color: #ffad70; }
+.s { color: #b6e98b; }
+.c { color: #8699b5; font-style: italic; }
+.n { color: #80c8ff; }
+.try { margin-top: 18px; padding: 15px 17px; background: #f7f9fc; border: 1px solid var(--line); border-radius: 13px; }
+.try summary { color: var(--navy); font-weight: 750; cursor: pointer; }
+.try[open] summary { margin-bottom: 14px; }
+.try label { display: block; margin: 12px 0 6px; color: var(--muted); font-size: .83rem; font-weight: 750; }
+.ed, .inp { display: block; width: 100%; padding: 13px 15px; color: #e5edf8; background: var(--code); border: 1px solid #26344a; border-radius: 10px; font: .84rem/1.65 "SFMono-Regular", Consolas, monospace; resize: vertical; white-space: pre; overflow: auto; tab-size: 4; }
+.ed:focus, .inp:focus { outline: 3px solid rgba(255,159,54,.35); border-color: var(--orange); }
+.term { min-height: 54px; margin-top: 12px; padding: 14px 16px; color: #a8efbd; background: #101a2b; border: 1px solid #25344a; border-radius: 10px; font: .83rem/1.65 "SFMono-Regular", Consolas, monospace; white-space: pre-wrap; }
+.err { color: #ff9292; }
+
+/* Video player and playlist: the player remains the primary focal point. */
+.vgrid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 26px; align-items: start; }
+.ratio { position: relative; overflow: hidden; aspect-ratio: 16 / 9; background: #101a2b; border: 1px solid #26344a; border-radius: 18px; box-shadow: var(--shadow-md); }
+.ratio iframe, .ratio video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.ph { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; color: #d5e0ee; text-align: center; background: radial-gradient(circle at 50% 40%, #2a4568, #111d30 72%); }
+.ph h3 { color: #fff; }
+.ph code { color: #ffc071; background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.15); }
+.vinfo { padding: 20px 2px 0; }
+.vinfo h3 { margin: 8px 0; font-size: 1.45rem; }
+.vinfo p, .vinfo li { color: var(--muted); }
+.vgrid aside { padding: 20px; background: #fff; border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow-sm); }
+.vgrid aside h3 { margin-bottom: 15px; }
+.playlist { display: grid; gap: 7px; max-height: 510px; margin: 0; padding: 0 4px 0 0; overflow-y: auto; list-style: none; }
+.playlist button { width: 100%; min-height: 48px; padding: 11px 13px; color: var(--ink); background: #f7f9fc; border: 1px solid transparent; border-radius: 10px; font-family: inherit; font-size: .86rem; font-weight: 650; line-height: 1.4; text-align: left; cursor: pointer; transition: background .18s ease, border-color .18s ease; }
+.playlist button:hover { background: #fff5e9; border-color: #f6d5ad; }
+.playlist button[aria-current="true"] { color: #fff; background: var(--navy); border-color: var(--navy); box-shadow: 0 4px 12px rgba(20,36,61,.15); }
+
+/* Glossary search and cards. */
+.search { display: block; width: min(100%, 560px); min-height: 52px; margin: 0 0 24px; padding: 13px 18px; color: var(--ink); background: #fff; border: 1px solid #d6dfeb; border-radius: 12px; box-shadow: var(--shadow-sm); outline: none; }
+.search::placeholder { color: #95a1b2; }
+.search:focus { border-color: #edaa62; box-shadow: 0 0 0 4px rgba(255,159,54,.15); }
+.gcard { padding: 22px; }
+.gcard h3 { margin-bottom: 7px; font-size: 1.05rem; }
+.gcard p { margin: 0 0 13px; color: var(--muted); font-size: .91rem; }
+.gcard code { display: inline-block; }
+
+/* Quiz: selected difficulty, question, answers, and feedback have distinct hierarchy. */
+#quiz.sec { background: linear-gradient(180deg, #eef3fa 0%, #f5f7fb 100%); }
+#quiz .narrow { max-width: 850px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+.tabs button { min-height: 42px; padding: 9px 17px; color: var(--navy); background: #fff; border: 1px solid #d6dfeb; border-radius: 10px; font-family: inherit; font-size: .86rem; font-weight: 750; cursor: pointer; }
+.tabs button:hover { border-color: #f1bd84; }
+.tabs button[aria-selected="true"] { color: #fff; background: var(--navy); border-color: var(--navy); box-shadow: 0 5px 14px rgba(20,36,61,.16); }
+#quizBox { padding: clamp(22px, 4vw, 36px); border-radius: 20px; box-shadow: var(--shadow-md); }
+#quizBox > .muted { margin-bottom: 17px; color: var(--orange-dark); font-size: .78rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+#quizBox h3 { max-width: 720px; font-size: clamp(1.25rem, 2.5vw, 1.55rem); }
+.opts { display: grid; gap: 10px; margin: 22px 0; }
+.opt { width: 100%; min-height: 51px; padding: 13px 16px; color: var(--ink); background: #fff; border: 1px solid #d9e1ec; border-radius: 11px; font: inherit; font-size: .92rem; text-align: left; cursor: pointer; transition: border-color .18s ease, background .18s ease; }
+.opt:hover:not(:disabled) { background: #fff9f1; border-color: #f1bd84; }
+.opt:disabled { cursor: default; opacity: 1; }
+.opt.right { color: #12663b; background: var(--ok-soft); border-color: #a9dbbd; }
+.opt.wrong { color: #9e2d33; background: var(--bad-soft); border-color: #edb5b8; }
+.fb { margin: 16px 0; padding: 15px 17px; color: var(--ink); background: var(--blue-soft); border: 1px solid #d4e3f5; border-radius: 12px; }
+.score { margin: 10px 0; color: var(--navy); font-size: clamp(2.8rem, 7vw, 4rem); font-weight: 850; letter-spacing: -.05em; }
+
+/* Learning progress: checklist and completion indicator are easy to scan. */
+#progress .narrow { max-width: 900px; }
+.outcomes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 24px; margin: 24px 0 34px; padding-left: 1.25rem; color: var(--muted); }
+#progress h3 { margin: 28px 0 12px; font-size: 1.1rem; }
+#progress h3 span { color: var(--orange-dark); }
+.bar { height: 13px; margin: 0 0 22px; overflow: hidden; background: #e4eaf2; border-radius: 99px; }
+#barFill { width: 0; height: 100%; background: linear-gradient(90deg, #f28a24, #ffc06b); border-radius: inherit; transition: width .45s ease; }
+.check { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin: 0 0 24px; padding: 0; list-style: none; }
+.check li { display: flex; align-items: center; gap: 11px; min-width: 0; padding: 12px 14px; background: #fff; border: 1px solid var(--line); border-radius: 11px; }
+.check li:has(input:checked) { background: #f2fbf5; border-color: #cce8d6; }
+.check input { flex: 0 0 auto; width: 18px; height: 18px; margin: 0; accent-color: var(--ok); cursor: pointer; }
+.check label { color: var(--ink); font-size: .86rem; line-height: 1.4; cursor: pointer; }
+#resetProgress { margin-top: 2px; }
+
+/* Footer supports a clear end point and simple secondary navigation. */
+.foot { padding: 62px 0 22px; color: #adbbce; background: #101d31; }
+.fgrid { display: grid; grid-template-columns: 1.7fr .8fr 1.2fr; gap: 36px; }
+.foot .logo { margin-bottom: 14px; }
+.foot p { max-width: 420px; color: #9eafc5; font-size: .9rem; }
+.foot h4 { margin: 4px 0 14px; color: #fff; font-size: .9rem; }
+.foot a:not(.logo) { display: block; width: fit-content; padding: 3px 0; color: #adbbce; text-decoration: none; font-size: .88rem; }
+.foot a:not(.logo):hover { color: var(--orange); }
+.fine { grid-column: 1 / -1; max-width: none !important; margin: 8px 0 0; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.12); font-size: .78rem !important; }
+.totop { position: fixed; right: 22px; bottom: 22px; z-index: 40; display: grid; width: 48px; height: 48px; place-items: center; color: var(--navy); background: var(--orange); border: 0; border-radius: 14px; box-shadow: 0 8px 22px rgba(20,36,61,.22); font-size: 1.25rem; font-weight: 800; cursor: pointer; transition: transform .18s ease; }
+.totop:hover { transform: translateY(-3px); }
+
+/* Visible keyboard focus and reduced-motion support improve accessibility. */
+:focus-visible { outline: 3px solid rgba(255,159,54,.75); outline-offset: 3px; }
+@media (max-width: 1040px) {
+  .nav-in { min-height: 70px; }
+  .burger { display: block; }
+  .menu { position: absolute; top: calc(100% + 1px); left: -24px; right: -24px; display: none; align-items: stretch; flex-direction: column; gap: 3px; padding: 12px 24px 18px; background: #101d31; border-top: 1px solid rgba(255,255,255,.1); box-shadow: 0 16px 24px rgba(8,17,31,.2); }
+  .menu.open { display: flex; }
+  .menu a { padding: 10px 13px; font-size: .88rem; }
+  .hero-in { gap: 38px; }
+}
+@media (max-width: 900px) {
+  .hero-in, .vgrid { grid-template-columns: 1fr; }
+  .hero-in { max-width: 760px; }
+  .editor { max-width: 620px; transform: none; }
+  .vgrid aside { max-width: none; }
+  .playlist { max-height: 310px; }
+  .fgrid { grid-template-columns: 1.4fr 1fr; }
+  .fgrid > div:last-of-type { grid-column: 1 / -1; }
+  .sec { padding: 72px 0; }
+}
+@media (max-width: 760px) {
+  .wrap, .narrow { width: min(100% - 36px, var(--content)); }
+  .nav-in { min-height: 68px; }
+  .burger { display: block; }
+  .menu { position: absolute; top: calc(100% + 1px); left: -18px; right: -18px; display: none; align-items: stretch; flex-direction: column; gap: 3px; padding: 12px 18px 18px; background: #101d31; border-top: 1px solid rgba(255,255,255,.1); box-shadow: 0 16px 24px rgba(8,17,31,.2); }
+  .menu.open { display: flex; }
+  .menu a { padding: 12px 14px; font-size: .9rem; }
+  .hero { padding: 72px 0 76px; }
+  .hero-in { gap: 34px; }
+  .hero h1 { font-size: clamp(2.35rem, 11vw, 3.55rem); }
+  .hero-stats { gap: 12px 18px; }
+  .editor pre { padding: 21px 18px; font-size: .76rem; }
+  .sec { padding: 64px 0; }
+  .grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 13px; }
+  .card, .mcard, .gcard { padding: 21px; }
+  .mcard { min-height: 210px; }
+  .vgrid aside { padding: 16px; }
+  .fgrid { grid-template-columns: 1fr 1fr; gap: 26px 20px; }
+  .fgrid > div:first-child { grid-column: 1 / -1; }
+  .fgrid > div:last-of-type { grid-column: auto; }
+}
+@media (max-width: 560px) {
+  .btns { align-items: stretch; }
+  .hero .btns .btn { flex: 1 1 100%; }
+  .hero-stats { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .grid { grid-template-columns: 1fr; }
+  .mcard { min-height: 0; }
+  .lesson { padding: 21px; border-radius: 16px; }
+  .ex { padding: 18px; border-radius: 16px; }
+  .code pre { padding: 14px; font-size: .76rem; }
+  .outcomes, .check { grid-template-columns: 1fr; }
+  #quizBox { padding: 22px; }
+  .tabs button { flex: 1; }
+  .fgrid { grid-template-columns: 1fr; }
+  .fgrid > div:first-child, .fgrid > div:last-of-type { grid-column: auto; }
+  .fine { grid-column: auto; }
+  .totop { right: 15px; bottom: 15px; width: 44px; height: 44px; border-radius: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
