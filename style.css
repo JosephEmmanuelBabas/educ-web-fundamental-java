@@ -1,5 +1,5 @@
 /* =====================================================================
-   JAVA FUNDAMENTALS — refreshed visual system
+   JAVACADEMY — refreshed visual system
    Design principles: clear hierarchy, consistent repetition, alignment,
    strong contrast, meaningful whitespace, proximity, and responsive layout.
    ===================================================================== */
@@ -212,11 +212,22 @@ pre code { padding: 0; color: inherit; background: none; border: 0; }
 
 /* Video player and playlist: the player remains the primary focal point. */
 .vgrid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 26px; align-items: start; }
-.ratio { position: relative; overflow: hidden; aspect-ratio: 16 / 9; background: #101a2b; border: 1px solid #26344a; border-radius: 18px; box-shadow: var(--shadow-md); }
+.ratio { position: relative; overflow: hidden; aspect-ratio: 16 / 9; background: #101a2b; border: 0; border-radius: 18px; box-shadow: var(--shadow-md); }
 .ratio iframe, .ratio video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .ph { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; color: #d5e0ee; text-align: center; background: radial-gradient(circle at 50% 40%, #2a4568, #111d30 72%); }
 .ph h3 { color: #fff; }
 .ph code { color: #ffc071; background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.15); }
+/* "Up next" card shown when a lesson video ends */
+.upnext { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; padding: 20px; background: rgba(16,26,43,.82); backdrop-filter: blur(4px); animation: upnextFade .3s ease both; }
+.upnext-card { max-width: 440px; text-align: center; color: #d5e0ee; animation: upnextRise .35s ease both; }
+.upnext-done { margin: 0 0 10px; color: #7fe0a8; font-weight: 750; }
+.upnext-label { margin: 0; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: #9fb0c6; }
+.upnext-card h3 { margin: 4px 0 18px; color: #fff; }
+.upnext-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+@keyframes upnextFade { from { opacity: 0; } }
+@keyframes upnextRise { from { opacity: 0; transform: translateY(12px); } }
+@media (max-width: 520px) { .upnext-card h3 { font-size: 1rem; margin-bottom: 12px; } .upnext .btn { min-height: 40px; padding: 8px 14px; } }
+@media (prefers-reduced-motion: reduce) { .upnext, .upnext-card { animation: none; } }
 .vinfo { padding: 20px 2px 0; }
 .vinfo h3 { margin: 8px 0; font-size: 1.45rem; }
 .vinfo p, .vinfo li { color: var(--muted); }

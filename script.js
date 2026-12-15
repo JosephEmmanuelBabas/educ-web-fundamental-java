@@ -1,14 +1,30 @@
 // Strict mode: catches common coding mistakes (like using undeclared variables)
 "use strict";
-/* ============ EDIT HERE: replace placeholders with your videos ============
-   - YouTube: put the video ID only (e.g. "dQw4w9WgXcQ")
-   - Direct file: put a full URL ending in .mp4 or .webm
-   Entries still containing VIDEO_ID / VIDEO_URL show a placeholder. */
-// List of 10 video sources in lesson order (index 0 = lesson 1)
+/* ============ EDIT HERE: your videos (one entry per lesson, in order) ============
+   - local:   path to a file in the videos/ folder, e.g. "videos/Intro_Module_1.mp4"
+   - youtube: a full YouTube link (youtu.be/... or youtube.com/watch?v=...) or just the video ID
+   On your computer (localhost / opened from a file) the local video plays.
+   When deployed (e.g. Vercel) the YouTube video plays.
+   If one is missing, the other is used as a fallback. */
 const VIDEO_SOURCES = [
-  "YOUTUBE_VIDEO_ID_1","YOUTUBE_VIDEO_ID_2","YOUTUBE_VIDEO_ID_3","YOUTUBE_VIDEO_ID_4","YOUTUBE_VIDEO_ID_5",
-  "YOUTUBE_VIDEO_ID_6","YOUTUBE_VIDEO_ID_7","YOUTUBE_VIDEO_ID_8","YOUTUBE_VIDEO_ID_9","YOUTUBE_VIDEO_ID_10"
+  { local: "videos/Intro_Module_1.mp4", youtube: "https://youtu.be/j3s4rfVVD0A" },
+  { local: "videos/Module_2.mp4", youtube: "https://youtu.be/YffWyTC1KRk" },
+  { local: "videos/Module_3.mp4", youtube: "https://youtu.be/hsUb7V008PQ" },
+  { local: "videos/Module_4.mp4", youtube: "https://youtu.be/QUmapGwoHZE" },
+  { local: "videos/Module_5.mp4", youtube: "https://youtu.be/oJr--cnoTt0" },
+  { local: "videos/Module_6.mp4", youtube: "https://youtu.be/DyDuKoqFYkE" },
+  { local: "videos/Module_7.mp4", youtube: "https://youtu.be/Zr8S9sqBZU8" },
+  { local: "videos/Module_8.mp4", youtube: "https://youtu.be/nUpCbO0eNZ0" },
+  { local: "videos/Module_9.mp4", youtube: "https://youtu.be/5dyRtCyjxCc" },
+  { local: "videos/Module_10.mp4", youtube: "https://youtu.be/v6bZbXtQF5c" }
 ];
+// True when running on your own computer (Live Server, npx serve, or opening index.html directly)
+const IS_LOCAL = location.protocol === "file:" || ["localhost", "127.0.0.1", ""].includes(location.hostname);
+// Picks which source to play for one lesson
+function pickSource(entry) {
+  if (typeof entry === "string") return entry; // still supports plain strings
+  return (IS_LOCAL ? entry.local || entry.youtube : entry.youtube || entry.local) || "VIDEO_ID";
+}
 
 // Shortcut: $("#id") = document.querySelector("#id"), so selecting elements is shorter
 const $ = (s) => document.querySelector(s);
@@ -244,24 +260,82 @@ function copyCode(text, btn) {
 // Video info for lessons 1-9 reuses the matching module content, keeping videos and lessons consistent
 const VIDEO_META = MODULES.map((m, i) => ({ t: `${m.t}`, topic: m.t, d: m.d, o: m.o, p: m.p }));
 // Lesson 10: Recap and Conclusion
-VIDEO_META.push({ t: "Recap and Conclusion", topic: "Review of Modules 1 to 9", d: "Review the main ideas from all Java Fundamentals lessons.",
+VIDEO_META.push({ t: "Recap and Conclusion", topic: "Review of Modules 1 to 9", d: "Review the main ideas from all Javacademy modules.",
   o: ["Recall the key ideas of each module", "Plan what to practice next"], p: ["Practice the code examples yourself", "Take the quiz to check your understanding"] });
 // Index of the video currently selected
 let currentVideo = 0;
 // Chooses what to show: a placeholder, a direct video file (<video>), or a YouTube embed (<iframe>), depending on the source text
 function videoHTML(src) {
-  if (/VIDEO_ID|VIDEO_URL/.test(src)) return `<div class="ph"><div><h3 style="color:#fff">Video placeholder</h3><p>Replace <code>${src}</code> in <code>VIDEO_SOURCES</code> (script.js) with your video.</p></div></div>`;
-  if (/\.(mp4|webm|ogg)(\?.*)?(#.*)?$/i.test(src)) return `<video controls preload="metadata" src="${src}"></video>`; // full URL or local file path like "videos/lesson1.mp4"
+  if (/VIDEO_ID|VIDEO_URL/.test(src)) return `<div class="ph"><div><h3 style="color:#fff">Video coming soon</h3><p>This module's video will be available shortly.</p></div></div>`;
+  if (/\.(mp4|webm|ogg)(\?.*)?(#.*)?$/i.test(src)) return `<video controls disablepictureinpicture preload="metadata" src="${src}"></video>`; // full URL or local file path like "videos/Intro_Module_1.mp4"
   const m = src.match(/(?:youtu\.be\/|v=|embed\/)([\w-]{11})/); if (m) src = m[1]; // also accepts a full YouTube link
-  return `<iframe src="https://www.youtube.com/embed/${encodeURIComponent(src)}" title="Java lesson video" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
+  return `<iframe src="https://www.youtube.com/embed/${encodeURIComponent(src)}?enablejsapi=1&rel=0" title="Javacademy module video" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
 }
 // Switches to video i without reloading: updates the player, the info text, and highlights the playlist item
 function setVideo(i) {
   currentVideo = i; const v = VIDEO_META[i];
-  $("#videoPlayer").innerHTML = videoHTML(VIDEO_SOURCES[i]);
-  $("#videoInfo").innerHTML = `<span class="topic">Lesson ${i + 1} of ${VIDEO_META.length} · ${v.topic}</span><h3>${v.t}</h3><p>${v.d}</p><h4>Learning objectives</h4>${list(v.o)}<h4>Important points to remember</h4>${list(v.p)}`;
+  $("#videoPlayer").innerHTML = videoHTML(pickSource(VIDEO_SOURCES[i]));
+  $("#videoInfo").innerHTML = `<span class="topic">Module ${i + 1} of ${VIDEO_META.length} · ${v.topic}</span><h3>${v.t}</h3><p>${v.d}</p><h4>Learning objectives</h4>${list(v.o)}<h4>Important points to remember</h4>${list(v.p)}`;
   document.querySelectorAll("#playlist button").forEach((b, j) => b.setAttribute("aria-current", j === i));
+  watchForEnd(i);
 }
+/* ---------- "Up next" card when a lesson video ends (lessons 1-9 only) ---------- */
+let ytPlayer = null; // YouTube player object for the current lesson (if it is a YouTube video)
+// Loads YouTube's official embed script once (needed to know when a YouTube video ends)
+let ytReady = null;
+function loadYouTubeAPI() {
+  if (!ytReady) ytReady = new Promise((resolve) => {
+    if (window.YT && YT.Player) return resolve();
+    window.onYouTubeIframeAPIReady = resolve;
+    const tag = document.createElement("script"); tag.src = "https://www.youtube.com/iframe_api"; document.head.appendChild(tag);
+  });
+  return ytReady;
+}
+// Connects an "ended" listener to whatever player lesson i is using
+function watchForEnd(i) {
+  ytPlayer = null;
+  const box = $("#videoPlayer"), video = box.querySelector("video"), frame = box.querySelector("iframe");
+  if (video) video.addEventListener("ended", () => showUpNext(i));
+  if (frame) loadYouTubeAPI().then(() => {
+    if (currentVideo !== i || !frame.isConnected) return; // user already switched lessons
+    ytPlayer = new YT.Player(frame, { events: { onStateChange: (e) => { if (e.data === YT.PlayerState.ENDED) showUpNext(i); } } });
+  });
+}
+// Shows the card over the player, asking the user to continue to the next lesson
+function showUpNext(i) {
+  if (currentVideo !== i) return;
+  const last = i >= VIDEO_META.length - 1, box = $("#videoPlayer");
+  box.querySelector(".upnext")?.remove();
+  const body = last
+    ? `<p class="upnext-done"><span aria-hidden="true">🎉</span> All ${VIDEO_META.length} modules complete</p>
+      <p class="upnext-label">Great work</p>
+      <h3>You've finished the Javacademy video series</h3>
+      <div class="upnext-btns">
+        <button class="btn primary" data-act="quiz">Take the quiz →</button>
+        <button class="btn ghost" data-act="restart">⟲ Start over from Module 1</button>
+        <button class="btn ghost" data-act="again">↻ Watch again</button>
+      </div>`
+    : `<p class="upnext-done"><span aria-hidden="true">✓</span> Module ${i + 1} complete</p>
+      <p class="upnext-label">Up next</p>
+      <h3>Module ${i + 2} · ${VIDEO_META[i + 1].t}</h3>
+      <div class="upnext-btns">
+        <button class="btn primary" data-act="next">▶ Play next module</button>
+        <button class="btn ghost" data-act="again">↻ Watch again</button>
+      </div>`;
+  box.insertAdjacentHTML("beforeend", `<div class="upnext" role="dialog" aria-label="Module complete"><div class="upnext-card">${body}</div></div>`);
+  const card = box.querySelector(".upnext");
+  card.addEventListener("click", (e) => {
+    const act = e.target.closest("button")?.dataset.act; if (!act) return;
+    if (act === "next") return setVideo(i + 1);
+    if (act === "restart") return setVideo(0);
+    if (act === "quiz") { if (document.fullscreenElement) document.exitFullscreen(); card.remove(); $("#quiz").scrollIntoView({ behavior: "smooth" }); return; }
+    card.remove(); // watch again
+    const video = box.querySelector("video");
+    if (video) { video.currentTime = 0; video.play(); } else if (ytPlayer) { ytPlayer.seekTo(0); ytPlayer.playVideo(); }
+  });
+  card.querySelector(".btn.primary").focus({ preventScroll: true });
+}
+
 // Build the playlist buttons
 $("#playlist").innerHTML = VIDEO_META.map((v, i) => `<li><button data-video="${i}">${i + 1}. ${v.t}</button></li>`).join("");
 // Clicking a playlist button loads that video
@@ -352,7 +426,7 @@ renderProgress();
 /* =====================================================================
    MINI JAVA RUNNER
    A small Java interpreter written in plain JavaScript (no libraries, no server).
-   It understands the Java Fundamentals lesson subset: class + main, variables
+   It understands the Javacademy lesson subset: class + main, variables
    (int, double, float, char, boolean, String), final constants, operators,
    casting, comments, System.out.print/println and Scanner input.
    It does NOT support loops, if-statements, methods, arrays or objects.
@@ -702,3 +776,57 @@ document.addEventListener("click", (e) => {
     $("#out" + i).textContent = "Press Run to see the output.";
   }
 });
+
+/* ---------- Code editor keys: Tab indent + auto-close brackets ---------- */
+// Works on every code editor textarea (class "ed"). Esc then Tab leaves the editor (keyboard accessibility).
+(() => {
+  const INDENT = "    ", PAIRS = { "(": ")", "[": "]", "{": "}", '"': '"', "'": "'" }, CLOSERS = new Set(Object.values(PAIRS));
+  let escaped = false; // true after Esc: the next Tab moves focus out instead of indenting
+  // Replaces the selection with text (keeps Ctrl+Z working where supported), then places the cursor
+  function put(ta, text, cursor = text.length) {
+    const s = ta.selectionStart;
+    if (!document.execCommand || !document.execCommand("insertText", false, text)) ta.setRangeText(text, s, ta.selectionEnd, "end");
+    ta.selectionStart = ta.selectionEnd = s + cursor;
+  }
+  document.addEventListener("keydown", (e) => {
+    const ta = e.target;
+    if (!ta.classList || !ta.classList.contains("ed") || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === "Escape") { escaped = true; return; }
+    if (e.key === "Tab" && escaped) { escaped = false; return; } // let the browser move focus
+    escaped = false;
+    const v = ta.value, s = ta.selectionStart, end = ta.selectionEnd, before = v[s - 1], after = v[s];
+    const lineStart = v.lastIndexOf("\n", s - 1) + 1;
+
+    if (e.key === "Tab") {
+      e.preventDefault();
+      if (s === end && !e.shiftKey) return put(ta, INDENT);
+      // Indent or unindent every selected line
+      const blockEnd = end > s && v[end - 1] === "\n" ? end - 1 : end;
+      const lines = v.slice(lineStart, blockEnd).split("\n");
+      const changed = lines.map((l) => e.shiftKey ? l.replace(new RegExp(`^ {1,${INDENT.length}}|^\\t`), "") : INDENT + l).join("\n");
+      ta.selectionStart = lineStart; ta.selectionEnd = blockEnd;
+      put(ta, changed);
+      ta.selectionStart = lineStart; ta.selectionEnd = lineStart + changed.length;
+      return;
+    }
+    if (s !== end) { // wrap a selection in brackets/quotes
+      if (PAIRS[e.key]) { e.preventDefault(); put(ta, e.key + v.slice(s, end) + PAIRS[e.key]); }
+      return;
+    }
+    if (CLOSERS.has(e.key) && after === e.key) { e.preventDefault(); ta.selectionStart = ta.selectionEnd = s + 1; return; } // type over the closer
+    if (PAIRS[e.key]) {
+      // Don't pair quotes right after a letter/digit (e.g. don't) or a backslash (escapes like \")
+      if ((e.key === '"' || e.key === "'") && /[\w\\]/.test(before || "")) return;
+      e.preventDefault(); return put(ta, e.key + PAIRS[e.key], 1);
+    }
+    if (e.key === "Backspace" && before && PAIRS[before] === after) { // delete an empty pair together
+      e.preventDefault(); ta.selectionStart = s - 1; ta.selectionEnd = s + 1; return put(ta, "");
+    }
+    if (e.key === "Enter") { // keep indentation; extra level after "{"
+      e.preventDefault();
+      const indent = v.slice(lineStart, s).match(/^\s*/)[0];
+      if (before === "{" && after === "}") return put(ta, "\n" + indent + INDENT + "\n" + indent, indent.length + INDENT.length + 1);
+      return put(ta, "\n" + indent + (before === "{" ? INDENT : ""));
+    }
+  });
+})();

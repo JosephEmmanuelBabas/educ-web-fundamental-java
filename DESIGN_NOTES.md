@@ -1,4 +1,4 @@
-# Java Fundamentals — UI Refresh Notes
+# Javacademy — UI Refresh Notes
 
 ## What changed
 - Reworked the visual system with a midnight-navy and Java-orange palette, warm neutral page surfaces, consistent borders, and softer shadows.
