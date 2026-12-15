@@ -1,0 +1,2 @@
+# Lesson videos are big; they play locally and come from YouTube when deployed
+videos/*.mp4
