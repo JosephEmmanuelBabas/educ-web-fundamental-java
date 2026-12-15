@@ -306,6 +306,10 @@ renderQuiz();
 
 /* ---------- Nav, scroll spy, back to top ---------- */
 // Mobile menu: the hamburger toggles the "open" class and aria-expanded (for accessibility)
+const burger = $("#burger"), menu = $("#menu");
+burger.addEventListener("click", () => burger.setAttribute("aria-expanded", menu.classList.toggle("open")));
+// Close the mobile menu after a link is tapped
+menu.addEventListener("click", (e) => { if (e.target.tagName === "A") { menu.classList.remove("open"); burger.setAttribute("aria-expanded", "false"); } });
 // All page sections, used to work out which one is on screen
 const secs = [...document.querySelectorAll("main section[id], footer[id]")];
 const navBar = document.querySelector(".nav");
@@ -323,10 +327,10 @@ function onScroll() {
     }
   });
 
-  // Keep Progress highlighted when reaching the bottom
+  // Keep Our Team (the last section) highlighted when reaching the bottom
   if (window.innerHeight + window.scrollY >=
       document.documentElement.scrollHeight - 4) {
-    cur = "progress";
+    cur = "team";
   }
 
   document.querySelectorAll(".menu a").forEach((a) => {

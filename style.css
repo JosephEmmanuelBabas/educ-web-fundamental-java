@@ -150,6 +150,25 @@ pre code { padding: 0; color: inherit; background: none; border: 0; }
 #aboutGrid .card { position: relative; overflow: hidden; }
 #aboutGrid .card::before { content: ""; display: block; width: 34px; height: 4px; margin: 0 0 21px; background: var(--orange); border-radius: 99px; }
 #aboutGrid .card p { margin: 0; color: var(--muted); font-size: .94rem; }
+
+/* Our Team: centered member cards with a 1:1 square photo */
+/* Flex layout: all 5 members fit on one row on desktop; smaller screens wrap with each row centered */
+.team-grid { display: flex; flex-wrap: wrap; justify-content: center; }
+.team-card { flex: 1 1 200px; max-width: 228px; text-align: center; }
+.team-photo {
+  display: block;
+  width: 100%;
+  max-width: 180px;        /* photo size: raise or lower to resize */
+  aspect-ratio: 1 / 1;     /* always a 1:1 square */
+  object-fit: cover;       /* fills the square without stretching */
+  margin: 0 auto 18px;
+  border-radius: 12px;     /* use 50% for a circle */
+  border: 3px solid var(--surface);
+  box-shadow: 0 0 0 2px var(--orange), var(--shadow-sm);
+  background: var(--canvas);
+}
+.team-card h3 { margin: 0 0 6px; }
+.team-role { margin: 0; color: var(--orange-dark); font-size: .9rem; font-weight: 620; }
 .mcard { display: flex; flex-direction: column; align-items: flex-start; gap: 11px; min-height: 230px; padding: 24px; transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
 .mcard:hover { transform: translateY(-4px); border-color: #cbd7e6; box-shadow: var(--shadow-md); }
 .mcard h3 { margin: 0; font-size: 1.08rem; }
