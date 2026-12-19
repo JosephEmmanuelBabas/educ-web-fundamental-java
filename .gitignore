@@ -1,2 +1,4 @@
 # Lesson videos are big; they play locally and come from YouTube when deployed
 videos/*.mp4
+# The videos download (videos.zip) lives on the GitHub release, not in the repo
+videos.zip
